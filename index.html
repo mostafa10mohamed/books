@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BookVerse - Premium Online Bookstore</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --primary-gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+      --secondary-gradient:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+      --accent-gradient:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);
+      --success-color:#10b981;--warning-color:#f59e0b;--error-color:#ef4444;
+      --text-primary:#1f2937;--text-secondary:#6b7280;--bg-primary:#ffffff;--bg-secondary:#f8fafc;--border-light:#e5e7eb;
+      --shadow-sm:0 1px 2px 0 rgb(0 0 0 /.05);--shadow-md:0 4px 6px -1px rgb(0 0 0 /.1);--shadow-lg:0 10px 15px -3px rgb(0 0 0 /.1);--shadow-xl:0 20px 25px -5px rgb(0 0 0 /.1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6;color:var(--text-primary);background:var(--bg-secondary);overflow-x:hidden}
+
+    /* Header */
+    .header{background:var(--bg-primary);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-light);position:sticky;top:0;z-index:1000;transition:all .3s ease}
+    .header.scrolled{box-shadow:var(--shadow-lg);background:rgb(255 255 255 / .95)}
+    .nav{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem}
+    .logo{display:flex;align-items:center;gap:.75rem;font-size:1.5rem;font-weight:700;background:var(--primary-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .nav-menu{display:flex;list-style:none;gap:2rem;align-items:center}
+    .nav-link{text-decoration:none;color:var(--text-secondary);font-weight:500;position:relative;transition:all .3s ease;padding:.5rem 1rem;border-radius:8px}
+    .nav-link:hover,.nav-link.active{color:var(--text-primary);background:rgb(102 126 234 / .1)}
+    .nav-link::after{content:'';position:absolute;bottom:-2px;left:50%;width:0;height:2px;background:var(--primary-gradient);transition:all .3s ease;transform:translateX(-50%)}
+    .nav-link:hover::after{width:80%}
+    .mobile-toggle{display:none;background:none;border:none;font-size:1.5rem;color:var(--text-primary);cursor:pointer}
+
+    /* Layout */
+    .main-container{max-width:1400px;margin:0 auto;padding:0 2rem}
+    .page-selector{display:flex;justify-content:center;gap:1rem;margin:2rem 0}
+    .page-btn{background:var(--bg-primary);border:2px solid var(--border-light);padding:1rem 2rem;border-radius:12px;font-weight:600;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;gap:.5rem;position:relative;overflow:hidden}
+    .page-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--primary-gradient);transition:all .3s ease;z-index:-1}
+    .page-btn.active::before,.page-btn:hover::before{left:0}
+    .page-btn.active,.page-btn:hover{color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+
+    /* Home */
+    .home-page{display:block}
+    .hero-section{background:var(--primary-gradient);color:#fff;padding:6rem 0;margin:2rem 0;border-radius:24px;position:relative;overflow:hidden}
+    .hero-section::before{content:'';position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="g" cx="30%" cy="30%"><stop offset="0%" style="stop-color:rgba(255,255,255,0.3)"/><stop offset="100%" style="stop-color:rgba(255,255,255,0)"/></radialGradient></defs><circle cx="200" cy="200" r="150" fill="url(%23g)"/><circle cx="800" cy="600" r="200" fill="url(%23g)"/><circle cx="600" cy="100" r="100" fill="url(%23g)"/></svg>');opacity:.6}
+    .hero-content{position:relative;z-index:1;text-align:center;max-width:800px;margin:0 auto;padding:0 2rem}
+    .hero-title{font-size:3.2rem;font-weight:700;margin-bottom:1.2rem;animation:heroFadeIn 1s ease-out;line-height:1.2}
+    .hero-subtitle{font-size:1.15rem;opacity:.9;margin-bottom:2rem;animation:heroFadeIn 1s ease-out .2s both}
+    .hero-cta{background:#fff;color:var(--text-primary);padding:1.1rem 2.4rem;border:none;border-radius:50px;font-size:1.05rem;font-weight:600;cursor:pointer;transition:all .3s ease;animation:heroFadeIn 1s ease-out .4s both;display:inline-flex;align-items:center;gap:.75rem}
+    .hero-cta:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgb(0 0 0 /.2)}
+
+    .book-section{margin:4rem 0}
+    .section-header{text-align:center;margin-bottom:3rem}
+    .section-title{font-size:2.2rem;font-weight:700;margin-bottom:.75rem;background:var(--primary-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .section-subtitle{color:var(--text-secondary);font-size:1.05rem;max-width:600px;margin:0 auto}
+    .books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+
+    /* Card */
+    .book-card{background:var(--bg-primary);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-md);transition:all .4s cubic-bezier(.25,.46,.45,.94);position:relative;cursor:pointer}
+    .book-card::before{content:'';position:absolute;inset:0;background:var(--primary-gradient);opacity:0;transition:opacity .3s ease;z-index:1;border-radius:20px}
+    .book-card:hover::before{opacity:.05}
+    .book-card:hover{transform:translateY(-10px) rotateX(4deg);box-shadow:var(--shadow-xl)}
+    .book-cover{height:210px;background:var(--primary-gradient);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .book-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg, rgb(255 255 255 /.2) 0%, transparent 50%)}
+    .book-icon{font-size:3.6rem;color:#fff;position:relative;z-index:1;text-shadow:0 2px 10px rgb(0 0 0 /.3)}
+    .book-details{padding:1.25rem;position:relative;z-index:2}
+    .book-title{font-size:1.15rem;font-weight:700;margin-bottom:.35rem;color:var(--text-primary);line-height:1.35}
+    .book-author{color:var(--text-secondary);margin-bottom:.75rem;font-weight:500}
+    .book-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;gap:.5rem;flex-wrap:wrap}
+    .book-genre{background:var(--accent-gradient);color:#fff;padding:.35rem .75rem;border-radius:20px;font-size:.8rem;font-weight:600;white-space:nowrap}
+    .book-price{font-size:1.25rem;font-weight:800;background:var(--primary-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .book-status{display:flex;align-items:center;gap:.5rem;padding:.4rem .7rem;border-radius:10px;font-size:.85rem;font-weight:600}
+    .status-available{background:rgb(16 185 129 /.1);color:var(--success-color)}
+    .status-unavailable{background:rgb(239 68 68 /.1);color:var(--error-color)}
+    .status-preorder{background:rgb(245 158 11 /.1);color:var(--warning-color)}
+
+    /* Listings */
+    .listings-page{display:none}
+    .search-section{background:var(--bg-primary);padding:2rem;border-radius:20px;margin-bottom:2rem;box-shadow:var(--shadow-md)}
+    .search-bar{display:flex;gap:1rem;margin-bottom:1.5rem;position:relative}
+    .search-input{flex:1;padding:1.1rem 1.3rem;border:2px solid var(--border-light);border-radius:14px;font-size:1rem;font-weight:500;transition:all .3s ease;background:var(--bg-secondary)}
+    .search-input:focus{outline:none;border-color:#667eea;box-shadow:0 0 0 3px rgb(102 126 234 /.1);background:#fff}
+    .search-button{background:var(--primary-gradient);color:#fff;border:none;padding:1.1rem 2rem;border-radius:14px;font-weight:800;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;gap:.75rem}
+    .search-button:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+
+    .filters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+    .filter-label{display:block;margin-bottom:.6rem;font-weight:800;color:var(--text-primary)}
+    .filter-select{width:100%;padding:1rem 1.1rem;border:2px solid var(--border-light);border-radius:12px;font-size:1rem;background:var(--bg-secondary);cursor:pointer;transition:all .3s ease}
+    .filter-select:focus{outline:none;border-color:#667eea;box-shadow:0 0 0 3px rgb(102 126 234 /.1);background:#fff}
+
+    .results-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:1rem}
+    .results-count{font-size:1.05rem;font-weight:700;color:var(--text-secondary)}
+    .sort-controls{display:flex;gap:1rem;align-items:center}
+    .view-toggle{display:flex;background:var(--bg-primary);border-radius:10px;padding:.25rem;box-shadow:var(--shadow-sm)}
+    .view-btn{background:none;border:none;padding:.65rem;border-radius:8px;cursor:pointer;color:var(--text-secondary);transition:all .2s ease}
+    .view-btn.active{background:var(--primary-gradient);color:#fff}
+
+    .loading-spinner{display:flex;justify-content:center;align-items:center;padding:3rem;font-size:1.05rem;color:var(--text-secondary)}
+    .loading-spinner i{animation:spin 1s linear infinite;margin-right:.75rem;font-size:1.6rem;background:var(--primary-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+    .empty-state{text-align:center;padding:3rem 2rem;color:var(--text-secondary)}
+    .empty-state i{font-size:3rem;margin-bottom:1rem;color:var(--border-light)}
+
+    /* List view tweak */
+    .list-view{display:grid;grid-template-columns:1fr;gap:1rem}
+    .list-view .book-card{display:grid;grid-template-columns:160px 1fr;align-items:stretch}
+    .list-view .book-cover{height:auto}
+
+    /* Animations */
+    @keyframes heroFadeIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes slideInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .fade-in{animation:slideInUp .6s ease forwards}
+
+    /* Responsive */
+    @media (max-width:1024px){.nav{padding:1rem}.main-container{padding:0 1rem}.hero-title{font-size:2.5rem}}
+    @media (max-width:768px){
+      .nav-menu{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--bg-primary);flex-direction:column;padding:1.25rem;gap:1rem;box-shadow:var(--shadow-lg);border-radius:0 0 20px 20px}
+      .nav-menu.active{display:flex}
+      .mobile-toggle{display:block}
+      .hero-title{font-size:2rem}.hero-subtitle{font-size:1rem}
+      .books-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+      .search-bar{flex-direction:column}
+      .results-header{flex-direction:column;align-items:stretch}
+      .list-view .book-card{grid-template-columns:120px 1fr}
+    }
+    @media (max-width:480px){
+      .books-grid{grid-template-columns:1fr}
+      .page-selector{flex-direction:column;align-items:center}
+      .page-btn{width:100%;max-width:300px}
+    }
+
+    /* Footer */
+    .footer{background:var(--text-primary);color:#fff;text-align:center;padding:2.5rem 0;margin-top:4rem}
+    .footer-content{max-width:1400px;margin:0 auto;padding:0 2rem}
+    .footer-text{font-size:1.05rem;opacity:.9}
+  </style>
+</head>
+<body>
+<header class="header" id="header">
+  <nav class="nav">
+    <div class="logo"><i class="fas fa-book-open"></i> BookVerse</div>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#" class="nav-link active" onclick="showHome()">Home</a></li>
+      <li><a href="#" class="nav-link" onclick="showListings()">Browse Books</a></li>
+      <li><a href="#" class="nav-link">Categories</a></li>
+      <li><a href="#" class="nav-link">Authors</a></li>
+      <li><a href="#" class="nav-link">About</a></li>
+      <li><a href="#" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="mobile-toggle" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+  </nav>
+</header>
+
+<div class="main-container">
+  <div class="page-selector">
+    <button class="page-btn active" id="homeBtn" onclick="showHome()"><i class="fas fa-home"></i> Home Page</button>
+    <button class="page-btn" id="listingsBtn" onclick="showListings()"><i class="fas fa-th-large"></i> Book Listings</button>
+  </div>
+
+  <!-- Home Page -->
+  <div id="homePage" class="home-page">
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Discover Your Next Adventure</h1>
+        <p class="hero-subtitle">Explore our curated collection of premium books from bestselling authors and emerging voices</p>
+        <button class="hero-cta" onclick="showListings()"><i class="fas fa-compass"></i> Start Exploring</button>
+      </div>
+    </section>
+
+    <section class="book-section">
+      <div class="section-header">
+        <h2 class="section-title">Featured Collection</h2>
+        <p class="section-subtitle">Hand-picked selections from our editors featuring the most compelling reads of the season</p>
+      </div>
+      <div class="books-grid" id="featuredBooksGrid"></div>
+    </section>
+
+    <section class="book-section">
+      <div class="section-header">
+        <h2 class="section-title">New Arrivals</h2>
+        <p class="section-subtitle">Fresh releases and latest editions from your favorite authors and exciting new voices</p>
+      </div>
+      <div class="books-grid" id="newBooksGrid"></div>
+    </section>
+  </div>
+
+  <!-- Listings Page -->
+  <div id="listingsPage" class="listings-page">
+    <section class="search-section">
+      <div class="search-bar">
+        <input id="searchInput" class="search-input" type="text" placeholder="Search books, authors, genres, or ISBN..."/>
+        <button class="search-button" onclick="performSearch()"><i class="fas fa-search"></i> Search</button>
+      </div>
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label class="filter-label" for="genreFilter">Genre</label>
+          <select id="genreFilter" class="filter-select" onchange="applyFilters()">
+            <option value="">All Genres</option>
+            <option>Fiction</option>
+            <option>Non-Fiction</option>
+            <option>Science Fiction</option>
+            <option>Fantasy</option>
+            <option>Mystery</option>
+            <option>Romance</option>
+            <option>Biography</option>
+            <option>History</option>
+            <option>Self-Help</option>
+            <option>Business</option>
+            <option>Health</option>
+            <option>Technology</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="authorFilter">Author</label>
+          <select id="authorFilter" class="filter-select" onchange="applyFilters()">
+            <option value="">All Authors</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="availabilityFilter">Availability</label>
+          <select id="availabilityFilter" class="filter-select" onchange="applyFilters()">
+            <option value="">All Books</option>
+            <option value="available">In Stock</option>
+            <option value="unavailable">Out of Stock</option>
+            <option value="preorder">Pre-order</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="priceFilter">Price Range</label>
+          <select id="priceFilter" class="filter-select" onchange="applyFilters()">
+            <option value="">All Prices</option>
+            <option value="0-15">Under $15</option>
+            <option value="15-30">$15 - $30</option>
+            <option value="30-50">$30 - $50</option>
+            <option value="50-75">$50 - $75</option>
+            <option value="75+">$75+</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="results-header">
+        <div id="resultsCount" class="results-count">Loading books...</div>
+        <div class="sort-controls">
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridBtn" onclick="setGridView()"><i class="fas fa-th"></i></button>
+            <button class="view-btn" id="listBtn" onclick="setListView()"><i class="fas fa-list"></i></button>
+          </div>
+          <select id="sortSelect" class="filter-select" onchange="sortResults()">
+            <option value="relevance">Sort by Relevance</option>
+            <option value="title-asc">Title (A-Z)</option>
+            <option value="title-desc">Title (Z-A)</option>
+            <option value="author-asc">Author (A-Z)</option>
+            <option value="author-desc">Author (Z-A)</option>
+            <option value="price-asc">Price (Low to High)</option>
+            <option value="price-desc">Price (High to Low)</option>
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="loadingSpinner" class="loading-spinner"><i class="fas fa-spinner"></i> Loading your books...</div>
+      <div id="resultsGrid" class="books-grid"></div>
+    </section>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-content">
+    <p class="footer-text">© 2025 BookVerse. Crafted with <i class="fas fa-heart"></i> for book enthusiasts worldwide.</p>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Mock DB (fallback) ---------- */
+  const fallbackBooks = [
+    {id:1,title:"The Midnight Library",author:"Matt Haig",genre:"Fiction",price:16.99,availability:"available",featured:true,isNew:false,publishDate:"2024-08-15",rating:4.8,description:"A philosophical novel about life's infinite possibilities"},
+    {id:2,title:"Atomic Habits",author:"James Clear",genre:"Self-Help",price:18.99,availability:"available",featured:true,isNew:true,publishDate:"2025-01-10",rating:4.9,description:"Tiny changes, remarkable results"},
+    {id:3,title:"Project Hail Mary",author:"Andy Weir",genre:"Science Fiction",price:24.99,availability:"unavailable",featured:false,isNew:true,publishDate:"2024-12-20",rating:4.7,description:"A lone astronaut must save humanity"},
+    {id:4,title:"The Thursday Murder Club",author:"Richard Osman",genre:"Mystery",price:14.99,availability:"available",featured:true,isNew:false,publishDate:"2024-05-03",rating:4.5,description:"Seniors solving murders with charm"},
+    {id:5,title:"The Pragmatic Programmer",author:"Andrew Hunt",genre:"Technology",price:39.99,availability:"available",featured:false,isNew:false,publishDate:"2023-11-11",rating:4.9,description:"Timeless software craftsmanship"},
+    {id:6,title:"Educated",author:"Tara Westover",genre:"Biography",price:12.99,availability:"available",featured:false,isNew:false,publishDate:"2022-06-21",rating:4.6,description:"A memoir of transformation"},
+    {id:7,title:"Dune",author:"Frank Herbert",genre:"Science Fiction",price:19.99,availability:"preorder",featured:true,isNew:true,publishDate:"2025-03-01",rating:4.8,description:"Epic sci‑fi saga on Arrakis"},
+    {id:8,title:"Sapiens",author:"Yuval Noah Harari",genre:"History",price:17.49,availability:"available",featured:false,isNew:false,publishDate:"2021-09-10",rating:4.7,description:"A brief history of humankind"},
+    {id:9,title:"The Hobbit",author:"J.R.R. Tolkien",genre:"Fantasy",price:13.99,availability:"available",featured:false,isNew:false,publishDate:"2020-03-22",rating:4.8,description:"A journey there and back again"},
+    {id:10,title:"The Psychology of Money",author:"Morgan Housel",genre:"Business",price:21.0,availability:"available",featured:false,isNew:true,publishDate:"2025-02-12",rating:4.7,description:"Timeless lessons on wealth"},
+    {id:11,title:"The Alchemist",author:"Paulo Coelho",genre:"Fiction",price:11.99,availability:"unavailable",featured:false,isNew:false,publishDate:"2019-10-01",rating:4.4,description:"A fable about following your dream"},
+    {id:12,title:"Deep Work",author:"Cal Newport",genre:"Self-Help",price:16.5,availability:"available",featured:true,isNew:false,publishDate:"2024-10-05",rating:4.6,description:"Rules for focused success"}
+  ];
+
+  /* ---------- API Integration ---------- */
+  const API_BASE = "/api"; // change if your backend lives elsewhere
+
+  async function fetchBooksFromAPI(query={}){
+    const params = new URLSearchParams(query);
+    try{
+      const res = await fetch(`${API_BASE}/books?${params.toString()}`, {headers:{'Accept':'application/json'}});
+      if(!res.ok) throw new Error("API error");
+      const data = await res.json();
+      if(!Array.isArray(data)) throw new Error("Invalid payload");
+      return data;
+    }catch(err){
+      console.warn("Using fallback data:", err.message);
+      return fallbackBooks;
+    }
+  }
+
+  /* ---------- State ---------- */
+  let allBooks = [];
+  let filteredBooks = [];
+
+  /* ---------- Helpers ---------- */
+  const $ = (id)=>document.getElementById(id);
+  const fmtPrice = (n)=>`$${Number(n).toFixed(2)}`;
+  const statusBadge = (s)=>{
+    if(s==='available') return `<span class="book-status status-available"><i class="fa-solid fa-check"></i> In Stock</span>`;
+    if(s==='preorder') return `<span class="book-status status-preorder"><i class="fa-solid fa-clock"></i> Pre‑order</span>`;
+    return `<span class="book-status status-unavailable"><i class="fa-solid fa-xmark"></i> Out of Stock</span>`;
+  }
+  const bookCard = (b)=>`
+    <div class="book-card fade-in" tabindex="0" aria-label="${b.title} by ${b.author}">
+      <div class="book-cover"><i class="book-icon fa-solid fa-book"></i></div>
+      <div class="book-details">
+        <div class="book-title">${b.title}</div>
+        <div class="book-author">${b.author}</div>
+        <div class="book-meta">
+          <span class="book-genre">${b.genre}</span>
+          <span class="book-price">${fmtPrice(b.price)}</span>
+        </div>
+        ${statusBadge(b.availability)}
+      </div>
+    </div>`;
+
+  function renderGrid(containerId, items){
+    const el = $(containerId);
+    if(!items || items.length===0){
+      el.innerHTML = `<div class="empty-state"><i class="fa-regular fa-face-sad-tear"></i><p>No books found. Try different filters.</p></div>`;
+      return;
+    }
+    el.innerHTML = items.map(bookCard).join("");
+  }
+
+  function uniqueAuthors(books){
+    return [...new Set(books.map(b=>b.author))].sort();
+  }
+
+  function populateAuthorsSelect(books){
+    const select = $('authorFilter');
+    const current = select.value;
+    select.innerHTML = `<option value="">All Authors</option>` + uniqueAuthors(books).map(a=>`<option value="${a}">${a}</option>`).join('');
+    if([...select.options].some(o=>o.value===current)) select.value=current;
+  }
+
+  function applyFilters(){
+    const term = $('searchInput').value.trim().toLowerCase();
+    const genre = $('genreFilter').value;
+    const author = $('authorFilter').value;
+    const availability = $('availabilityFilter').value;
+    const price = $('priceFilter').value; // e.g. "15-30" or "75+"
+
+    filteredBooks = allBooks.filter(b=>{
+      const inSearch = !term || [b.title,b.author,b.genre,(b.isbn||'')].some(v=>String(v).toLowerCase().includes(term));
+      const inGenre = !genre || b.genre===genre;
+      const inAuthor = !author || b.author===author;
+      const inAvail = !availability || b.availability===availability;
+      const inPrice = !price || (price.includes('-') ? (b.price>=+price.split('-')[0] && b.price<=+price.split('-')[1]) : (price.endsWith('+') ? b.price>=+price.replace('+','') : true));
+      return inSearch && inGenre && inAuthor && inAvail && inPrice;
+    });
+
+    sortResults();
+    $('resultsCount').textContent = `${filteredBooks.length} book${filteredBooks.length!==1?'s':''} found`;
+    renderGrid('resultsGrid', filteredBooks);
+  }
+
+  function sortResults(){
+    const mode = $('sortSelect').value;
+    const by = (k,dir=1)=>(a,b)=> (a[k]>b[k]?1:-1)*dir;
+
+    switch(mode){
+      case 'title-asc': filteredBooks.sort(by('title',1)); break;
+      case 'title-desc': filteredBooks.sort(by('title',-1)); break;
+      case 'author-asc': filteredBooks.sort(by('author',1)); break;
+      case 'author-desc': filteredBooks.sort(by('author',-1)); break;
+      case 'price-asc': filteredBooks.sort(by('price',1)); break;
+      case 'price-desc': filteredBooks.sort(by('price',-1)); break;
+      case 'date-asc': filteredBooks.sort((a,b)=> new Date(a.publishDate)-new Date(b.publishDate)); break;
+      case 'date-desc': filteredBooks.sort((a,b)=> new Date(b.publishDate)-new Date(a.publishDate)); break;
+      default: /* relevance = keep current */ break;
+    }
+  }
+
+  function performSearch(){ applyFilters(); }
+
+  function setGridView(){
+    $('gridBtn').classList.add('active');
+    $('listBtn').classList.remove('active');
+    const grid = $('resultsGrid');
+    grid.classList.remove('list-view');
+  }
+  function setListView(){
+    $('listBtn').classList.add('active');
+    $('gridBtn').classList.remove('active');
+    const grid = $('resultsGrid');
+    grid.classList.add('list-view');
+  }
+
+  function toggleMobileMenu(){ $('navMenu').classList.toggle('active'); }
+
+  function setActivePage(btnToActivate, pageToShow){
+    ['homeBtn','listingsBtn'].forEach(id=>$(id).classList.remove('active'));
+    btnToActivate.classList.add('active');
+    ['homePage','listingsPage'].forEach(id=>$(id).style.display='none');
+    $(pageToShow).style.display = 'block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function showHome(){ setActivePage($('homeBtn'),'homePage'); }
+  function showListings(){ setActivePage($('listingsBtn'),'listingsPage'); }
+
+  // Header scroll shadow
+  window.addEventListener('scroll',()=>{
+    const h = $('header');
+    if(window.scrollY>10) h.classList.add('scrolled'); else h.classList.remove('scrolled');
+  });
+
+  // Debounce for search typing
+  (function(){
+    let t; const input = $('searchInput');
+    input.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(applyFilters, 250); });
+  })();
+
+  /* ---------- Boot ---------- */
+  async function init(){
+    $('loadingSpinner').style.display='flex';
+    // Pull server data (with graceful fallback)
+    allBooks = await fetchBooksFromAPI({ limit: 100 });
+
+    // Render Home: Featured & New
+    const featured = allBooks.filter(b=>b.featured);
+    const newest = [...allBooks].sort((a,b)=> new Date(b.publishDate)-new Date(a.publishDate)).slice(0,8);
+    renderGrid('featuredBooksGrid', featured.slice(0,8));
+    renderGrid('newBooksGrid', newest);
+
+    // Listings
+    populateAuthorsSelect(allBooks);
+    filteredBooks = [...allBooks];
+    $('resultsCount').textContent = `${filteredBooks.length} books found`;
+    renderGrid('resultsGrid', filteredBooks);
+
+    $('loadingSpinner').style.display='none';
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
